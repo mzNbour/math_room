@@ -1,0 +1,6 @@
+{
+  "name": "証明採点ラボ",
+  "description": "数学の証明問題の解答画像をアップロードし、論理の厳密さや記述を自動で採点・フィードバックするWebアプリケーション。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
