@@ -89,6 +89,34 @@ async function startServer() {
   const httpServer = http.createServer(app);
   app.use(express.json({ limit: '16mb' }));
 
+  app.use('/api', (req: Request, res: Response, next) => {
+    const origin = req.headers.origin;
+    const allowed = process.env.ALLOWED_ORIGIN;
+    if (
+      origin &&
+      (!allowed ||
+        allowed === '*' ||
+        allowed
+          .split(',')
+          .map((item) => item.trim())
+          .includes(origin))
+    ) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+    }
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
   app.post('/api/grade-proof', async (req: Request, res: Response) => {
     try {
       if (!process.env.GEMINI_API_KEY) {

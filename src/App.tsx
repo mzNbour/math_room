@@ -170,7 +170,8 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch('/api/grade-proof', {
+      const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+      const response = await fetch(`${apiBase}/api/grade-proof`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -179,6 +180,13 @@ export default function App() {
           problemHint: problemHint.trim(),
         }),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          '採点 API サーバーに接続できません。GitHub Pages などの静的サイトから利用する場合は、Repository Variables の VITE_API_BASE_URL にバックエンド URL を設定してください。',
+        );
+      }
 
       const payload = await response.json();
       if (!response.ok) {

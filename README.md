@@ -64,6 +64,15 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+## GitHub Pages での公開方法
+
+このリポジトリには `.github/workflows/deploy-pages.yml` が含まれており、`main` ブランチへプッシュすると自動で GitHub Pages へビルド・デプロイされます。
+
+1. GitHub リポジトリの **Settings > Pages** を開き、**Source** を **GitHub Actions** に変更します。
+2. 採点 API（`server.ts`）をホスティングしたバックエンド（Google Cloud Run / Render / Railway 等）の URL を用意します。
+3. GitHub リポジトリの **Settings > Secrets and variables > Actions > Variables** で `VITE_API_BASE_URL` を追加し、バックエンドの URL（例: `https://your-backend.example.com`）を設定します。
+4. **Actions** タブから `Deploy to GitHub Pages` を実行（または `main` へプッシュ）すると、`https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます。
+
 ## スクリプト一覧
 
 | コマンド | 内容 |
